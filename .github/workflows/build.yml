@@ -64,12 +64,6 @@ jobs:
         with:
           path: build/SourcePackages
           key: spm-${{ env.XCODE_SHA256 }}-${{ hashFiles('Swipterm.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
-      - name: Cache Swift compilation
-        uses: actions/cache@v4
-        with:
-          path: build/CompilationCache
-          key: swift-ios-${{ env.XCODE_SHA256 }}-${{ github.sha }}
-          restore-keys: swift-ios-${{ env.XCODE_SHA256 }}-
       - name: Cache asset catalog
         uses: actions/cache@v4
         with:
@@ -113,8 +107,8 @@ jobs:
               ln -sfn "$PWD/build/SourcePackages" /work/SourcePackages
             fi
             export XCODEBUILD_FLAGS="-quiet -clonedSourcePackagesDirPath /work/SourcePackages -disableAutomaticPackageResolution -skipPackageUpdates \
-              MARKETING_VERSION=${{ needs.calculate_version.outputs.version }} CURRENT_PROJECT_VERSION=${{ needs.calculate_version.outputs.build_number }} \
-              COMPILATION_CACHE_ENABLE_CACHING=YES COMPILATION_CACHE_CAS_PATH=$PWD/build/CompilationCache COMPILATION_CACHE_LIMIT_SIZE=2G"
+              MARKETING_VERSION=${{ needs.calculate_version.outputs.version }} CURRENT_PROJECT_VERSION=${{ needs.calculate_version.outputs.build_number }}"
+            rm -rf build/CompilationCache
             make archive_ios_ipa CI_TOOL=build/ci ASSETS_CAR=build/Assets.car
             ditto build/Swipterm-Sideload.xcarchive/dSYMs build/dSYMs/Sideload
             ditto build/Swipterm-Jailbreak.xcarchive/dSYMs build/dSYMs/Jailbreak
