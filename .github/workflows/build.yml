@@ -101,8 +101,9 @@ jobs:
               (cd build/xz-5.8.5 && ./configure --quiet --disable-shared --disable-nls --disable-doc && make -s -j4)
               cp build/xz-5.8.5/src/xz/xz build/xz
             fi
-            mkdir -p /usr/local/bin
-            cp build/xz /usr/local/bin/
+            mkdir -p build/bin
+            cp build/xz build/bin/xz
+            export PATH="$PWD/build/bin:$PATH"
             if [ -d /work/SourcePackages ]; then
               mv /work/SourcePackages build/
             fi
