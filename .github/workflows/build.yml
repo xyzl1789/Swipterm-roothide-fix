@@ -104,10 +104,14 @@ jobs:
             mkdir -p build/bin
             cp build/xz build/bin/xz
             export PATH="$PWD/build/bin:$PATH"
-            if [ -d /work/SourcePackages ]; then
-              mv /work/SourcePackages build/
+            if [ -d /work/SourcePackages ] && [ ! -L /work/SourcePackages ]; then
+              rm -rf build/SourcePackages
+              cp -R /work/SourcePackages build/SourcePackages
+              rm -rf /work/SourcePackages
             fi
-            ln -s "$PWD/build/SourcePackages" /work/SourcePackages
+            if [ -d build/SourcePackages ]; then
+              ln -sfn "$PWD/build/SourcePackages" /work/SourcePackages
+            fi
             export XCODEBUILD_FLAGS="-quiet -clonedSourcePackagesDirPath /work/SourcePackages -disableAutomaticPackageResolution -skipPackageUpdates \
               MARKETING_VERSION=${{ needs.calculate_version.outputs.version }} CURRENT_PROJECT_VERSION=${{ needs.calculate_version.outputs.build_number }} \
               COMPILATION_CACHE_ENABLE_CACHING=YES COMPILATION_CACHE_CAS_PATH=$PWD/build/CompilationCache COMPILATION_CACHE_LIMIT_SIZE=2G"
