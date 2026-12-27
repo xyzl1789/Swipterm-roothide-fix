@@ -155,7 +155,7 @@ jobs:
   build_ios_ipa:
     name: Build iOS (IPA)
     if: needs.calculate_version.outputs.app_changed == 'true'
-    runs-on: blacksmith-6vcpu-macos-27
+    runs-on: xcode-27
     needs:
       - calculate_version
     steps:
