@@ -23,6 +23,7 @@ permissions:
 jobs:
   update:
     name: Update
+    if: github.repository == 'swipt-automation/Swipterm'
     uses: swipt-automation/swipt-packages/.github/workflows/sync.yml@main
     secrets:
       PACKAGES_DEPLOY_KEY: ${{ secrets.PACKAGES_DEPLOY_KEY }}
