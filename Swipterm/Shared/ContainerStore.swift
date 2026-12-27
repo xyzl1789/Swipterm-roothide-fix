@@ -559,7 +559,7 @@ final class ContainerStore {
             await previous?.value
             for directory in Self.containersDirectoryURLs + [FileManager.default.temporaryDirectory] {
                 for item in Self.items(in: directory, withPrefix: Self.trashPrefix) {
-                    try! FileManager.default.removeItem(at: item)
+                    try? FileManager.default.removeItem(at: item)
                 }
             }
         }
@@ -739,7 +739,12 @@ final class ContainerStore {
     }
 
     private nonisolated static func items(in directory: URL, withPrefix prefix: String) -> [URL] {
-        try! FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
-            .filter { $0.lastPathComponent.hasPrefix(prefix) }
+        guard let items = try? FileManager.default.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: nil
+        ) else {
+            return []
+        }
+        return items.filter { $0.lastPathComponent.hasPrefix(prefix) }
     }
 }
